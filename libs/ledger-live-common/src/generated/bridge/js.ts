@@ -3,7 +3,6 @@ import celo from "../../families/celo/bridge/js";
 import crypto_org from "../../families/crypto_org/bridge/js";
 import filecoin from "../../families/filecoin/bridge/js";
 import internet_computer from "../../families/internet_computer/bridge/js";
-import stacks from "../../families/stacks/bridge/js";
 import vechain from "../../families/vechain/bridge/js";
 import { bridge as algorand } from "../../families/algorand/setup";
 import { bridge as bitcoin } from "../../families/bitcoin/setup";
@@ -28,7 +27,6 @@ export default {
   crypto_org,
   filecoin,
   internet_computer,
-  stacks,
   vechain,
   algorand,
   bitcoin,

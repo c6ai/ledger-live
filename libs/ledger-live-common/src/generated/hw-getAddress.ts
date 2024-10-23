@@ -3,7 +3,6 @@ import celo from "../families/celo/hw-getAddress";
 import crypto_org from "../families/crypto_org/hw-getAddress";
 import filecoin from "../families/filecoin/hw-getAddress";
 import internet_computer from "../families/internet_computer/hw-getAddress";
-import stacks from "../families/stacks/hw-getAddress";
 import vechain from "../families/vechain/hw-getAddress";
 import { resolver as algorand } from "../families/algorand/setup";
 import { resolver as bitcoin } from "../families/bitcoin/setup";
@@ -28,7 +27,6 @@ export default {
   crypto_org,
   filecoin,
   internet_computer,
-  stacks,
   vechain,
   algorand,
   bitcoin,
