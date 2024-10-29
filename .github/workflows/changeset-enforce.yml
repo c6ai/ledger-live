@@ -13,10 +13,13 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           ref: ${{ github.head_ref }}
           fetch-depth: 0
+          sparse-checkout: |
+            .changeset
+
 
       - name: Check for patch level changesets
         run: |
