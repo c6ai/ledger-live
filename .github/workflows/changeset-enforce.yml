@@ -23,7 +23,7 @@ jobs:
 
       - name: Check for patch level changesets
         run: |
-          if grep -q ': patch' .changeset/*.json; then
+          if grep -r ": patch" .changeset/*.md; then
             echo "Patch level changesets are reserved for hotfixes, use major or minor only."
             exit 1
           else
