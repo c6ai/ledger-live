@@ -24,8 +24,8 @@ jobs:
       - name: Check for patch level changesets
         run: |
           if grep -r ": patch" .changeset/*.md; then
-            echo "Patch level changesets are reserved for hotfixes, use major or minor only."
+            echo "❌ Patch level changesets are reserved for hotfixes, use major or minor only."
             exit 1
           else
-            echo "No patch level changesets found."
+            echo "✅ No patch level changesets found."
           fi
