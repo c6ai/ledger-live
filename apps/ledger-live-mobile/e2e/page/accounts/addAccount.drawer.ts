@@ -74,12 +74,4 @@ export default class AddAccountDrawer {
     await this.tapSuccessCta();
     return accountId;
   }
-
-  async addAccount(currency: Currency) {
-    await this.startAccountsDiscovery();
-    const accountName = await this.expectAccountDiscovery(currency.name, currency.currencyId);
-    await this.finishAccountsDiscovery();
-    await this.tapSuccessCta();
-    return accountName;
-  }
 }

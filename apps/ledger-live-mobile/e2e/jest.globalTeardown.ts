@@ -15,7 +15,7 @@ export default async () => {
     try {
       await initDetox();
       await launchApp();
-      const app = await Application.init("1AccountBTC1AccountETHReadOnlyFalse");
+      const app = await Application.init({ userdata: "1AccountBTC1AccountETHReadOnlyFalse" });
       await app.portfolio.waitForPortfolioPageToLoad();
       const flagsData = formatFlagsData(JSON.parse(await getFlags()));
       const envsData = formatEnvData(JSON.parse(await getEnvs()));

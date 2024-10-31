@@ -83,8 +83,8 @@ export default class CommonPage {
     return proxyPort;
   }
 
-  async removeSpeculos(proxyPort: number) {
+  async removeSpeculos(proxyPort?: number) {
     await deleteSpeculos(proxyPort);
-    await bridge.removeKnownSpeculos(`${proxyAddress}:${proxyPort}`);
+    proxyPort && (await bridge.removeKnownSpeculos(`${proxyAddress}:${proxyPort}`));
   }
 }
