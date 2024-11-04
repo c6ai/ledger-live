@@ -59,6 +59,7 @@ module.exports = {
     "default",
     ["jest-sonar", { outputName: "sonar-test-execution-report.xml", reportedFilePath: "absolute" }],
   ],
+  resolver: "<rootDir>/scripts/resolver.js",
   moduleNameMapper: {
     ...pathsToModuleNameMapper(compilerOptions.paths),
     "^react$": "<rootDir>/node_modules/react",
