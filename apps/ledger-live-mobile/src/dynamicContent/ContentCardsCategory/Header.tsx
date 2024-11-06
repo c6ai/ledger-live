@@ -7,9 +7,10 @@ type HeaderProps = {
   description?: string;
   cta?: string;
   link?: string;
+  centered?: boolean;
 };
 
-const Header = ({ title, description, cta, link }: HeaderProps) => {
+const Header = ({ title, description, cta, link, centered = false }: HeaderProps) => {
   if (!title && !description && !cta && !link) return null;
 
   const onLinkPress = () => {
@@ -19,18 +20,19 @@ const Header = ({ title, description, cta, link }: HeaderProps) => {
   };
 
   return (
-    <Flex mx={6} mb={6}>
+    <Flex mx={6} mb={6} alignItems={centered ? "center" : undefined}>
       {title || (link && cta) ? (
         <Flex flexDirection="row" justifyContent="space-between" alignItems="center">
           <Text
             variant="h5"
             fontWeight="semiBold"
             numberOfLines={1}
-            width={link && cta ? "80%" : "100%"}
+            textAlign={centered ? "center" : "left"}
+            width={link && cta && !centered ? "80%" : "100%"}
           >
             {title}
           </Text>
-          {link && cta ? (
+          {link && cta && !centered ? (
             <Link size="medium" type="color" onPress={onLinkPress}>
               {cta}
             </Link>
@@ -43,6 +45,7 @@ const Header = ({ title, description, cta, link }: HeaderProps) => {
           fontWeight="medium"
           numberOfLines={2}
           color="neutral.c70"
+          textAlign={centered ? "center" : "left"}
           mt={title || cta ? 1 : 0}
         >
           {description}

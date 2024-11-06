@@ -73,6 +73,7 @@ type CategoryContentCard = ContentCardCommonProperties & {
   link?: string;
   isDismissable?: boolean;
   hasPagination?: boolean;
+  centeredText?: boolean;
 };
 
 type WalletContentCard = ContentCardCommonProperties & {
@@ -121,8 +122,9 @@ type HeroContentCard = ContentCardCommonProperties & {
   title?: string;
   image?: string;
   tag?: string;
-  cta: string;
+  cta?: string;
   link?: string;
+  secondaryText?: string;
 };
 
 type VerticalContentCard = ContentCardCommonProperties & {
@@ -135,6 +137,10 @@ type VerticalContentCard = ContentCardCommonProperties & {
   cta?: string;
   size: Size;
   filledImage?: boolean;
+  descriptionTextAlign?: CanvasTextAlign;
+  titleTextAlign?: CanvasTextAlign;
+  isMediaOnly?: boolean;
+  mediaType?: "image" | "video" | "gif";
 };
 
 type AnyContentCard =
