@@ -1,4 +1,4 @@
-import { getBufferFromString, getPath, throwIfError } from "../utils";
+import { getBufferFromString } from "../utils";
 
 import { SignerContext } from "@ledgerhq/coin-framework/signer";
 import { Account, AnyMessage } from "@ledgerhq/types-live";
@@ -11,9 +11,8 @@ export const signMessage =
     if (typeof message !== "string") throw new Error(`Message must be string`);
 
     const r = await signerContext(deviceId, signer =>
-      signer.sign(getPath(account.freshAddressPath), getBufferFromString(message)),
+      signer.sign(account.freshAddressPath, getBufferFromString(message)),
     );
-    throwIfError(r);
 
     return {
       rsv: {

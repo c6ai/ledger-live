@@ -6,7 +6,6 @@ import invariant from "invariant";
 import { Observable } from "rxjs";
 import { StacksNetwork } from "../network/api.types";
 import { StacksSigner, Transaction } from "../types";
-import { getPath, throwIfError } from "../utils";
 import { buildOptimisticOperation } from "./buildOptimisticOperation";
 import { getAddress } from "./utils/misc";
 
@@ -56,10 +55,8 @@ export const buildSignOperation =
 
         // Sign by device
         const result = await signerContext(deviceId, async signer => {
-          return signer.sign(getPath(derivationPath), Buffer.from(serializedTx));
+          return signer.sign(derivationPath, Buffer.from(serializedTx));
         });
-
-        throwIfError(result);
 
         o.next({
           type: "device-signature-granted",

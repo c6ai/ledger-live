@@ -5,13 +5,41 @@ import stacksResolver, { signMessage } from "@ledgerhq/coin-stacks/signer/index"
 import makeCliTools from "@ledgerhq/coin-xrp/test/cli";
 import Transport from "@ledgerhq/hw-transport";
 import { Bridge } from "@ledgerhq/types-live";
-import BlockstackApp from "@zondax/ledger-stacks";
+import BlockstackApp, { ResponseAddress } from "@zondax/ledger-stacks";
 import { CreateSigner, createResolver, executeWithSigner } from "../../bridge/setup";
 import { Resolver } from "../../hw/getAddress/types";
 import { StacksSigner, Transaction } from "./types";
+import { getPath, throwIfError } from "./common";
+import type { AddressVersion } from "@stacks/transactions";
 
 const createSigner: CreateSigner<StacksSigner> = (transport: Transport) => {
-  return new BlockstackApp(transport);
+  const stackApp = new BlockstackApp(transport);
+  return {
+    showAddressAndPubKey: async (
+      path: string,
+      version: AddressVersion,
+    ): Promise<ResponseAddress> => {
+      const r = await stackApp.showAddressAndPubKey(getPath(path), version);
+      throwIfError(r);
+
+      return r;
+    },
+    getAddressAndPubKey: async (
+      path: string,
+      version: AddressVersion,
+    ): Promise<ResponseAddress> => {
+      const r = await stackApp.getAddressAndPubKey(getPath(path), version);
+      throwIfError(r);
+
+      return r;
+    },
+    sign: async (path: string, message: Buffer): Promise<any> => {
+      const r = await stackApp.sign(getPath(path), message);
+      throwIfError(r);
+
+      return r;
+    },
+  };
 };
 
 const bridge: Bridge<Transaction> = createBridges(executeWithSigner(createSigner));
