@@ -17,18 +17,14 @@
   "ignoreUnresolved": [
     "follow-redirects",
     "form-data",
-    "proxy-from-env",
     "jest-get-type",
     "jest-matcher-utils",
-    "jest-message-util"
+    "jest-message-util",
+    "proxy-from-env",
+    "varuint-bitcoin"
   ],
   "ignoreUnimported": [
     "src/network/index.ts",
     "src/signer/signMessage.ts"
-  ],
-  "ignoreUnused": [
-    "@ledgerhq/types-cryptoassets",
-    "ripple-address-codec",
-    "ripple-binary-codec"
   ]
 }

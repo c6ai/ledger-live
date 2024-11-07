@@ -414,6 +414,14 @@
     "node-fetch",
     "rpc-websockets/dist/lib/client",
     "rpc-websockets/dist/lib/client/websocket",
-    "superstruct"
+    "superstruct",
+    "c32check",
+    "lodash.clonedeep",
+    "@stacks/network",
+    "@stacks/common",
+    "@noble/secp256k1",
+    "@noble/hashes/sha512",
+    "@noble/hashes/ripemd160",
+    "@noble/hashes/hmac"
   ]
 }
