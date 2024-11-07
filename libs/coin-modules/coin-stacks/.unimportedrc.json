@@ -15,6 +15,9 @@
     "**/*.test.{js,jsx,ts,tsx}"
   ],
   "ignoreUnresolved": [
+    "follow-redirects",
+    "form-data",
+    "proxy-from-env",
     "jest-get-type",
     "jest-matcher-utils",
     "jest-message-util"
