@@ -1,8 +1,6 @@
 import invariant from "invariant";
 import { DeviceModelId } from "@ledgerhq/devices";
 import BigNumber from "bignumber.js";
-import expect from "expect";
-
 import type { Transaction } from "../types";
 import { getCryptoCurrencyById } from "@ledgerhq/cryptoassets/currencies";
 import { botTest, pickSiblings } from "@ledgerhq/coin-framework/bot/specs";
