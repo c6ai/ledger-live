@@ -187,10 +187,11 @@ platform :ios do
 
       if (options[:ci])
         sh(
-          <<-SHELL
-           echo "IOS_BUILD_NUMBER=#{build_number+1}" >> "$GITHUB_ENV"
-          SHELL
-        )
+            <<-SHELL
+              new_build_number="IOS_BUILD_NUMBER=#{build_number+1}"
+              echo $new_build_number | tee -a $GITHUB_ENV
+            SHELL
+          )
       end
     end
 
